@@ -1,0 +1,13 @@
+name: otp_homework_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+workspace:
+  - packages/sml
+  - packages/flutter_sml
+  - apps/demo
+
+dev_dependencies:
+  very_good_analysis: ^11.0.0

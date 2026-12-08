@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mutations version="1.1">
+  <files>
+    <file>lib/src/**.dart</file>
+  </files>
+  <exclude>
+    <regex pattern="^import .*?;$" dotAll="false"/>
+    <regex pattern="^export .*?;$" dotAll="false"/>
+    <regex pattern="^part .*?;$" dotAll="false"/>
+    <regex pattern="@override" dotAll="false"/>
+    <regex pattern="[\s]for[\s]*\(.*?\)[\s]*{" dotAll="true"/>
+    <regex pattern="[\s]while[\s]*\(.*?\)[\s]*{" dotAll="true"/>
+  </exclude>
+  <commands>
+    <command group="test" expected-return="0" working-directory="." timeout="180">flutter test --no-pub</command>
+  </commands>
+  <threshold failure="90">
+    <rating over="95" name="A"/>
+    <rating over="90" name="B"/>
+    <rating over="80" name="C"/>
+    <rating over="60" name="D"/>
+    <rating over="0" name="F"/>
+  </threshold>
+</mutations>
