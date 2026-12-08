@@ -1,4 +1,5 @@
 import 'package:demo/features/market_chart/ui/view_models/price_series.dart';
+import 'package:demo/features/market_chart/ui/widgets/axis_labels.dart';
 import 'package:demo/features/market_chart/ui/widgets/paint_counter.dart';
 import 'package:demo/features/market_chart/ui/widgets/series_chart.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,6 +85,8 @@ void main() {
 
   test('repaints when its inputs change', () {
     final series = PriceSeries(3);
+    final labels = AxisLabels();
+    addTearDown(labels.dispose);
     SeriesPainter painter({
       PriceSeries? source,
       double open = 100,
@@ -93,6 +96,7 @@ void main() {
     }) => SeriesPainter(
       series: source ?? series,
       openPrice: open,
+      labels: labels,
       gridColor: grid,
       openColor: openColor,
       labelStyle: style,
